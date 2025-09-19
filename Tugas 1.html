@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Profile</title>
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0B3037, #134E5E, #0B3037);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .container {
+      display: flex;
+      width: 100%;
+      height: 90vh;
+      max-width: 1200px;
+      gap: 20px;
+      padding: 0 20px;
+    }
+    .card {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(145deg, rgba(19,78,94,0.9), rgba(11,48,55,0.9));
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+      position: relative;
+      transition: flex 0.6s ease, background 0.5s ease;
+      overflow: hidden;
+    }
+    .card:hover {
+      background: linear-gradient(145deg, rgba(11,48,55,0.9), rgba(19,78,94,0.9));
+    }
+    .card.open {
+      flex: 4;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 30px;
+    }
+    .card h2 {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      letter-spacing: 2px;
+      font-weight: 700;
+      font-size: 20px;
+      color: rgba(255,255,255,0.8);
+      transition: opacity 0.3s ease;
+    }
+    .card.open h2 {
+      writing-mode: horizontal-tb;
+      text-orientation: initial;
+      margin-bottom: 20px;
+      color: #fff;
+      font-size: 26px;
+    }
+    .content {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      width: 100%;
+    }
+    .card.open .content {
+      display: block;
+      opacity: 1;
+    }
+    .content p, .content ul, .content img {
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #f2f2f2;
+    }
+    .content ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .content ul li::before {
+      content: "• ";
+      color: #1db9aa;
+    }
+    .content img.profile {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.5);
+    }
+    .social-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+      transition: background 0.3s;
+    }
+    .social-item:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    .social-item img.icon {
+      width: 28px;
+      height: 28px;
+    }
+    .social-text h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .social-text p {
+      font-size: 14px;
+      color: #ddd;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Card 1 -->
+    <div class="card" id="card1">
+      <h2>Student Profile</h2>
+      <div class="content">
+        <h2>Student Profile</h2>
+        <img src="https://via.placeholder.com/120" alt="Foto Mahasiswa" class="profile">
+        <p><strong>Nama:</strong> Webi</p>
+        <p><strong>NIM:</strong> 123456789</p>
+        <p><strong>Tempat Kuliah:</strong> Universitas Kreatif</p>
+        <p><strong>Hobi:</strong></p>
+        <ul>
+          <li>📚 Membaca</li>
+          <li>💻 Coding</li>
+          <li>🎨 Desain</li>
+        </ul>
+        <p><strong>Deskripsi:</strong> Saya adalah mahasiswa yang tertarik dengan pengembangan web dan desain UI/UX modern.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card" id="card2">
+      <h2>Let's Connect</h2>
+      <div class="content">
+        <h2>Let's Connect</h2>
+        <a href="https://instagram.com/akun_instagram" target="_blank" class="social-item">
+          <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" class="icon" alt="Instagram">
+          <div class="social-text">
+            <h3>Instagram</h3>
+            <p>@akun_instagram</p>
+          </div>
+        </a>
+        <a href="https://www.tiktok.com/@akun_tiktok" target="_blank" class="social-item">
+          <img src="https://cdn-icons-png.flaticon.com/512/3046/3046122.png" class="icon" alt="TikTok">
+          <div class="social-text">
+            <h3>TikTok</h3>
+            <p>@akun_tiktok</p>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/akun" target="_blank" class="social-item">
+          <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" class="icon" alt="LinkedIn">
+          <div class="social-text">
+            <h3>LinkedIn</h3>
+            <p>linkedin.com/in/akun</p>
+          </div>
+        </a>
+        <a href="https://mobbin.com/profile/akun_mobbin" target="_blank" class="social-item">
+          <img src="https://mobbin.com/favicon.ico" class="icon" alt="Mobbin">
+          <div class="social-text">
+            <h3>Mobbin</h3>
+            <p>@akun_mobbin</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card" id="card3">
+      <h2>Design Identity</h2>
+      <div class="content">
+        <h2>Platypus Design</h2>
+        <img src="platypus-design.jpg" alt="Logo Platypus" class="profile">
+        <p><strong>Platypus Design</strong> adalah identitas saya sebagai UI/UX Designer. Brand ini saya gunakan untuk menampilkan karya desain modern dengan fokus pada estetika warna, tipografi, dan pengalaman pengguna.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.classList.contains('open')) {
+          card.classList.remove('open');
+        } else {
+          cards.forEach(c => c.classList.remove('open'));
+          card.classList.add('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
